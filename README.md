@@ -16,14 +16,18 @@
 
 - Оболочка ждёт готовности игры и экземпляра Unity. Эти события могут прийти в любом порядке. После этого она передаёт палитру через Configure.
 - Команды StartGame и Jump идут из браузера в Unity. Через обратные вызовы BrandRun игра сообщает об изменении счёта, сборе предметов и конце забега.
-- В Telegram оболочка добавляет тактильный отклик и отправку результата при запуске с клавиатуры бота. Для обычной игры бот не нужен.
+- В Telegram доступны тактильный отклик и отправка результата. В браузере игра запускается по прямой ссылке.
 
 Результат и промокод доступны на клиенте. Для реальной акции проверку результата и выдачу одноразовых кодов нужно перенести на сервер.
 
-В репозитории опубликованы WebGL-сборка и веб-оболочка. Исходники Unity здесь отсутствуют. Каталог [portfolio](portfolio/) содержит отдельные демонстрации.
+В репозитории опубликованы WebGL-сборка и веб-оболочка. Исходники Unity здесь отсутствуют. 
+
+[Другие проекты Александра Железнова](https://zheleznovag.github.io/)
 
 ## English
 
 [Play Brand Run](https://zheleznovag.github.io/brand-run-demo/) in a WebGL browser. Select **Играть** to start. Tap, click or press Space or ↑ to jump. Jump again in the air to double jump. Collect coffee beans and avoid crates. Reach 300 points for a fictional coupon. Select **Ещё раз** to retry.
 
 The JavaScript shell sends input and palette settings to Unity and receives score and end-of-run events. It handles local records and optional Telegram Mini App integration. This repository includes the browser shell and compiled game. The sample reward has no cash value.
+
+[Developer portfolio](https://zheleznovag.github.io/index-en.html)
