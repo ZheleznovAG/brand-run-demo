@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>Brand Run</title>
+  <title>Зерно Ран · Brand Run — Unity WebGL</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%23e8833a%22/%3E%3Ccircle cx=%2222%22 cy=%2211%22 r=%226%22 fill=%22white%22/%3E%3Ccircle cx=%2224%22 cy=%2211%22 r=%223%22/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://zheleznovag.github.io/brand-run-demo/gameplay.jpg">
+  <meta name="description" content="Раннер для вымышленной кофейни. Собирайте зёрна и перепрыгивайте ящики в браузере.">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root { --bg: #F6EBDD; --ink: #2B1A10; --accent: #E8833A; --card: #FFFFFFEE; --ok: #2E7D32; }
@@ -11,16 +14,16 @@
     html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
       font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     #unity-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; background: var(--bg); }
-    .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .screen { overflow: auto; position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; }
     .screen.on { display: flex; }
     .card { width: min(92vw, 380px); background: var(--card); border-radius: 24px; padding: 26px 22px; text-align: center;
-      box-shadow: 0 12px 40px rgba(43, 26, 16, .18); }
+      margin: auto; box-shadow: 0 12px 40px rgba(43, 26, 16, .18); }
     h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.05; letter-spacing: -.5px; }
     .brand { font-size: 15px; opacity: .7; margin-bottom: 14px; }
     p { margin: 10px 0; font-size: 16px; line-height: 1.4; }
     .goal { background: #FFF4E6; border-radius: 14px; padding: 10px 12px; font-size: 15px; }
     button { appearance: none; border: 0; width: 100%; margin-top: 14px; padding: 16px; border-radius: 16px; font-size: 19px; font-weight: 700;
-      background: var(--accent); color: #fff; cursor: pointer; }
+      background: var(--accent); color: var(--ink); cursor: pointer; }
     button.ghost { background: transparent; color: var(--ink); border: 2px solid rgba(43, 26, 16, .2); font-size: 16px; padding: 12px; }
     #logo { position: fixed; left: 0; right: 0; top: 20%; text-align: center; font-size: 13vmin; font-weight: 900; letter-spacing: -1px;
       color: var(--ink); opacity: .07; pointer-events: none; white-space: nowrap; }
@@ -52,7 +55,7 @@
   <div id="start" class="screen"><div class="card">
     <h1 id="s-title">Brand Run</h1>
     <div class="brand" id="s-brand"></div>
-    <p id="s-hello">Касание — прыжок, двойное касание — двойной прыжок. Собирай зёрна, перепрыгивай коробки.</p>
+    <p id="s-hello">Коснись экрана, щёлкни мышью или нажми пробел для прыжка. Повтори в воздухе для двойного прыжка. Собирай зёрна, перепрыгивай коробки.</p>
     <div class="goal" id="s-goal"></div>
     <p class="small" id="s-best"></p>
     <button id="b-play">Играть</button>
@@ -199,6 +202,7 @@
     };
     const script = document.createElement("script");
     script.src = "Build/WebGL.loader.js";
+    script.onerror = () => { document.querySelector("#loading .small").textContent = "Не удалось загрузить игру. Обновите страницу."; };
     script.onload = () => {
       createUnityInstance(canvas, config, p => { $("l-fill").style.width = (100 * p) + "%"; })
         .then(instance => { unity = instance; if (window.__brPendingReady) window.BrandRun.onReady(); })
