@@ -1,4 +1,6 @@
-﻿# Brand Run · Зерно Ран
+# Brand Run · Зерно Ран
+
+[![Alexander Zheleznov · Brand Run](project-cover.jpg)](https://zheleznovag.github.io/)
 
 **[Играть в браузере](https://zheleznovag.github.io/brand-run-demo/)** · Unity WebGL · Telegram Mini App
 
